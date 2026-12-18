@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "flashback_highlights",
+  "version": "${version}",
+  "name": "Flashback Highlights",
+  "description": "Press P to mark the good moments while recording with Flashback. When you open the replay, every highlight gets ready-made camera scenes (POV, orbit, side tracking, drone) – export them all with one click.",
+  "authors": [
+    "Rehleiin"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "de.rehleiin.flashbackhighlights.HighlightsClient"
+    ],
+    "modmenu": [
+      "de.rehleiin.flashbackhighlights.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "flashback_highlights.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "26.3",
+    "flashback": "*",
+    "fabric-key-mapping-api-v1": "*"
+  },
+  "suggests": {
+    "modmenu": "*",
+    "voicechat": "*",
+    "cinematiczoom": "*",
+    "flashback_true_view": "*"
+  },
+  "contact": {
+    "sources": "https://github.com/Rehleiin/flashback-highlights-by-rehleiin",
+    "issues": "https://github.com/Rehleiin/flashback-highlights-by-rehleiin/issues"
+  }
+}

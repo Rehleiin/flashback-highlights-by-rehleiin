@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "de.rehleiin.flashbackhighlights.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "MinecraftMixin",
+    "VoiceMixin",
+    "ToastMixin",
+    "GameModeMixin",
+    "GuiMixin",
+    "ExportJobMixin",
+    "QueueWindowMixin",
+    "MenuBarMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
