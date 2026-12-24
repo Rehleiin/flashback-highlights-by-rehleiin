@@ -50,6 +50,7 @@ public final class SceneBuilder {
         }
         handledReplay = meta.replayIdentifier;
         try {
+            ReplayHighlights.restoreMarkers(meta);
             build(meta, player.getUUID());
         } catch (Throwable ignored) {
         }
@@ -74,26 +75,10 @@ public final class SceneBuilder {
             for (EditorScene scene : scenes) {
                 if (scene.name != null && scene.name.startsWith(PREFIX)) return;
             }
-            int before = HighlightsConfig.secondsBefore() * 20;
-            int after = HighlightsConfig.secondsAfter() * 20;
             int number = 1;
             for (int tick : highlights) {
-                int start = Math.max(0, tick - before);
-                int end = Math.min(meta.totalTicks, tick + after);
-                if (end - start < 20) continue;
-                float yaw = Directions.near(directions, tick, 0f);
-                for (CameraStyle style : CameraStyle.ALL) {
-                    if (!HighlightsConfig.enabled(style)) continue;
-                    EditorScene scene = new EditorScene(PREFIX + number + " - " + style.label);
-                    if (style.usesTrack()) {
-                        KeyframeTrack track = new KeyframeTrack(TrackEntityKeyframeType.INSTANCE);
-                        track.customName = style.label;
-                        style.fill(track, player, start, end, yaw);
-                        scene.keyframeTracks.add(track);
-                    }
-                    scene.setExportTicks(start, end, meta.totalTicks);
-                    scenes.add(scene);
-                }
+                if (end(tick, meta.totalTicks) - start(tick) < 20) continue;
+                addScenes(scenes, number, tick, meta.totalTicks, player, Directions.near(directions, tick, 0f));
                 number++;
             }
             if (scenes.size() > firstNew) state.setSceneIndex(firstNew, stamp);
@@ -101,6 +86,57 @@ public final class SceneBuilder {
             state.release(stamp);
         }
         state.markDirty();
+    }
+
+    /** Adds one scene per enabled camera around a highlight and returns how many were added. */
+    static int addScenes(List<EditorScene> scenes, int number, int tick, int totalTicks, UUID player, float yaw) {
+        int start = start(tick);
+        int end = end(tick, totalTicks);
+        if (end - start < 20) return 0;
+        int added = 0;
+        for (CameraStyle style : CameraStyle.ALL) {
+            if (!HighlightsConfig.enabled(style)) continue;
+            EditorScene scene = new EditorScene(PREFIX + number + " - " + style.label);
+            if (style.usesTrack()) {
+                KeyframeTrack track = new KeyframeTrack(TrackEntityKeyframeType.INSTANCE);
+                track.customName = style.label;
+                style.fill(track, player, start, end, yaw);
+                scene.keyframeTracks.add(track);
+            }
+            scene.setExportTicks(start, end, totalTicks);
+            scenes.add(scene);
+            added++;
+        }
+        return added;
+    }
+
+    static int start(int tick) {
+        return Math.max(0, tick - HighlightsConfig.secondsBefore() * 20);
+    }
+
+    static int end(int tick, int totalTicks) {
+        return Math.min(totalTicks, tick + HighlightsConfig.secondsAfter() * 20);
+    }
+
+    /** Flashback stores -1 when a scene covers the whole replay. */
+    static int start(EditorScene scene) {
+        return Math.max(0, scene.exportStartTicks);
+    }
+
+    static int end(EditorScene scene, int totalTicks) {
+        return scene.exportEndTicks < 0 ? totalTicks : scene.exportEndTicks;
+    }
+
+    /** The number of the highlight a scene belongs to, or 0 if it is not a highlight scene. */
+    static int number(EditorScene scene) {
+        if (scene.name == null || !scene.name.startsWith(PREFIX)) return 0;
+        int end = PREFIX.length();
+        while (end < scene.name.length() && Character.isDigit(scene.name.charAt(end))) end++;
+        try {
+            return Integer.parseInt(scene.name.substring(PREFIX.length(), end));
+        } catch (NumberFormatException e) {
+            return 0;
+        }
     }
 
     static Keyframe follow(UUID player, TrackingBodyPart part, float yaw, float pitch, double up, double distance) {

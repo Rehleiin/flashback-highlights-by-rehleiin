@@ -1,6 +1,7 @@
 {
   "key.category.flashback_highlights.main": "Flashback Highlights",
   "key.flashback_highlights.highlight": "Mark highlight",
+  "key.flashback_highlights.replay_highlight": "Set highlight in the replay",
   "flashback_highlights.config.title": "Flashback Highlights",
   "flashback_highlights.config.on": "On",
   "flashback_highlights.config.off": "Off",
@@ -20,5 +21,11 @@
   "flashback_highlights.camera.drone": "Drone camera",
   "flashback_highlights.config.before": "Seconds before highlight",
   "flashback_highlights.config.after": "Seconds after highlight",
-  "flashback_highlights.menu.export": "Export highlights (%s)"
+  "flashback_highlights.menu.export": "Export highlights (%s)",
+  "flashback_highlights.menu.add": "Set highlight here",
+  "flashback_highlights.replay.added": "Highlight %s added with %s scenes",
+  "flashback_highlights.replay.exists": "Highlight %s already covers this moment",
+  "flashback_highlights.replay.no_scenes": "No scenes added: all cameras are off or the replay is too short",
+  "flashback_highlights.replay.no_player": "The recording player was not found at this moment",
+  "flashback_highlights.replay.failed": "Could not add the highlight, see the log"
 }

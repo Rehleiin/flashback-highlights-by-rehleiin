@@ -12,6 +12,7 @@ public abstract class MinecraftMixin {
     private void flashbackhighlights$tick(CallbackInfo ci) {
         Watcher.tick();
         de.rehleiin.flashbackhighlights.SceneBuilder.tick();
+        de.rehleiin.flashbackhighlights.ReplayHighlights.tick();
         de.rehleiin.flashbackhighlights.PovSpectator.tick();
     }
 }

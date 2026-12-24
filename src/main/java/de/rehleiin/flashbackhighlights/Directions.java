@@ -17,6 +17,8 @@ import net.fabricmc.loader.api.FabricLoader;
 
 /** Remembers which way you were looking when you marked a highlight, so cameras can line up with it. */
 public final class Directions {
+    private static final String ADDED = "added.";
+
     private static Field metadataField;
     private static Field ticksField;
 
@@ -35,23 +37,48 @@ public final class Directions {
             FlashbackMeta meta = (FlashbackMeta) metadataField.get(recorder);
             int tick = ticksField.getInt(recorder);
             if (meta == null || meta.replayIdentifier == null) return;
-            Path file = file(meta.replayIdentifier);
-            Properties p = load(file);
-            p.setProperty(Integer.toString(tick), Float.toString(yaw));
-            Files.createDirectories(file.getParent());
-            try (Writer w = Files.newBufferedWriter(file)) {
-                p.store(w, "Flashback Highlights: view direction per highlight tick");
-            }
+            store(meta.replayIdentifier, Integer.toString(tick), yaw);
         } catch (Throwable ignored) {
         }
     }
 
+    /** Same as {@link #remember}, for a highlight that was set while watching the replay. */
+    static void rememberReplay(UUID replay, int tick, float yaw) {
+        try {
+            store(replay, ADDED + tick, yaw);
+        } catch (IOException ignored) {
+        }
+    }
+
+    private static void store(UUID replay, String key, float yaw) throws IOException {
+        Path file = file(replay);
+        Properties p = load(file);
+        p.setProperty(key, Float.toString(yaw));
+        Files.createDirectories(file.getParent());
+        try (Writer w = Files.newBufferedWriter(file)) {
+            p.store(w, "Flashback Highlights: view direction per highlight tick");
+        }
+    }
+
     public static TreeMap<Integer, Float> forReplay(UUID replay) {
+        TreeMap<Integer, Float> out = read(replay, "");
+        out.putAll(addedInReplay(replay));
+        return out;
+    }
+
+    /** Highlights that were set while watching the replay. */
+    static TreeMap<Integer, Float> addedInReplay(UUID replay) {
+        return read(replay, ADDED);
+    }
+
+    private static TreeMap<Integer, Float> read(UUID replay, String prefix) {
         TreeMap<Integer, Float> out = new TreeMap<>();
         Properties p = load(file(replay));
         for (Map.Entry<Object, Object> e : p.entrySet()) {
+            String key = e.getKey().toString();
+            if (!key.startsWith(prefix)) continue;
             try {
-                out.put(Integer.parseInt(e.getKey().toString()), Float.parseFloat(e.getValue().toString()));
+                out.put(Integer.parseInt(key.substring(prefix.length())), Float.parseFloat(e.getValue().toString()));
             } catch (NumberFormatException ignored) {
             }
         }

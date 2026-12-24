@@ -103,6 +103,7 @@ public final class QueueFiller {
             List<Integer> indices = new ArrayList<>();
             List<String> names = new ArrayList<>();
             List<int[]> ranges = new ArrayList<>();
+            int totalTicks = Flashback.getReplayServer().getTotalReplayTicks();
             long read = state.acquireRead();
             try {
                 List<EditorScene> scenes = state.getScenes(read);
@@ -111,7 +112,7 @@ public final class QueueFiller {
                     if (scene.name == null || !scene.name.startsWith(SceneBuilder.PREFIX)) continue;
                     indices.add(i);
                     names.add(scene.name);
-                    ranges.add(new int[]{scene.exportStartTicks, scene.exportEndTicks});
+                    ranges.add(new int[]{SceneBuilder.start(scene), SceneBuilder.end(scene, totalTicks)});
                 }
             } finally {
                 state.release(read);
@@ -157,7 +158,7 @@ public final class QueueFiller {
         }
     }
 
-    private static void infoOverlay(String text) {
+    static void infoOverlay(String text) {
         try {
             Class.forName("com.moulberry.flashback.editor.ui.ReplayUI").getMethod("setInfoOverlay", String.class).invoke(null, text);
         } catch (Throwable ignored) {

@@ -1,6 +1,7 @@
 {
   "key.category.flashback_highlights.main": "Flashback Highlights",
   "key.flashback_highlights.highlight": "Highlight markieren",
+  "key.flashback_highlights.replay_highlight": "Highlight im Replay setzen",
   "flashback_highlights.config.title": "Flashback Highlights",
   "flashback_highlights.config.on": "An",
   "flashback_highlights.config.off": "Aus",
@@ -20,5 +21,11 @@
   "flashback_highlights.camera.drone": "Drohne",
   "flashback_highlights.config.before": "Sekunden vor dem Highlight",
   "flashback_highlights.config.after": "Sekunden nach dem Highlight",
-  "flashback_highlights.menu.export": "Highlights exportieren (%s)"
+  "flashback_highlights.menu.export": "Highlights exportieren (%s)",
+  "flashback_highlights.menu.add": "Highlight hier setzen",
+  "flashback_highlights.replay.added": "Highlight %s mit %s Szenen angelegt",
+  "flashback_highlights.replay.exists": "Highlight %s deckt diese Stelle schon ab",
+  "flashback_highlights.replay.no_scenes": "Keine Szenen angelegt: Alle Kameras sind aus oder das Replay ist zu kurz",
+  "flashback_highlights.replay.no_player": "Die aufnehmende Figur wurde an dieser Stelle nicht gefunden",
+  "flashback_highlights.replay.failed": "Highlight konnte nicht angelegt werden, siehe Log"
 }

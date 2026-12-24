@@ -10,6 +10,9 @@ You record an hour of gameplay. Somewhere in there is the perfect creeper explos
 3. **Click "Export highlights"** in Flashback's menu bar – the export queue opens with all clips, using your last export settings
 4. Press **Start**, grab a snack
 
+### Forgot to press P?
+Open the replay, move the playhead to the moment and press **H** (P is Flashback's pause key there), or click **"Set highlight here"** in Flashback's menu bar. You get the same scenes, in every replay you already have.
+
 ## Camera scenes per highlight
 | Scene | What it does | Default |
 |---|---|---|
